@@ -53,75 +53,57 @@ footer { color:var(--muted); font-size:14px; margin-top:40px; }
 </head>
 <body>
 <main>
-  <p class="sub" style="margin:0 0 4px;"><a href="../">Research releases</a></p>
-  <h1>UNVEIL: release thread draft</h1>
-  <p class="sub">Who Moved the Robot? Humanoid Datasets Remember Their Operators · Sihat Afnan, Unnat Jain, Habiba Farrukh</p>
-
-  <div class="vers"><span><b>v6</b> · 2026-11-29 (current)</span><span>v5 · 2026-11-26</span><span>v4 · 2026-11-25</span><span>v3 · 2026-11-24</span><span>v2 · 2026-11-24</span><span>v1 · 2026-11-24</span></div>
+  <h1>Who Moved the Robot? Humanoid Datasets Remember Their Operators</h1>
+  <p class="sub">Sihat Afnan, Unnat Jain, Habiba Farrukh</p>
 
   <!-- ===================== TWEET 1 ===================== -->
   <section class="tweet">
-    <header><h2>1 · Anchor</h2><span class="k">thumbnail video</span></header>
+    <header><h2>1, Anchor</h2></header>
 <p class="text" data-count>Humanoid datasets are built by retargeting human motion capture onto a robot. Along the way, the person's body shape is discarded and only the poses remain.
 
 Yet the robot's motion still gives the operator away. From the trajectory alone, we can recover who they were: identity, age, gender, height and weight.
 
 https://unveil-humanoid-operators.github.io 🧵</p>
-    <div class="count"></div>
     <video src="thumbnail/unveil_thumbnail.mp4" poster="thumbnail/poster.jpg" controls muted playsinline preload="metadata"></video>
   </section>
 
   <!-- ===================== TWEET 2 ===================== -->
   <section class="tweet">
-    <header><h2>2 · Why the robot trajectory reveals the operator</h2><span class="k">video</span></header>
+    <header><h2>2, Why the robot trajectory reveals the operator</h2></header>
 <p class="text" data-count>Retargeting copies poses, not how a person moves. When a young and an older operator perform the same activity, their robots reach similar poses, but the younger operator's robot moves much faster.</p>
-    <div class="count"></div>
     <video src="media/young_vs_old.mp4" controls muted playsinline preload="metadata"></video>
   </section>
 
   <!-- ===================== TWEET 3 ===================== -->
   <section class="tweet">
-    <header><h2>3 · A consistent, dataset-wide pattern</h2><span class="k">box plot</span></header>
+    <header><h2>3, A consistent, dataset-wide pattern</h2></header>
 <p class="text" data-count>The effect is systematic, not anecdotal. Across BONES-SEED, robots driven by operators aged 22 or younger move their waist nearly 3× faster than those driven by operators aged 55 or older.</p>
-    <div class="count"></div>
     <img src="media/age_boxplot.png" alt="Box plot of waist mean velocity: young operators (22 or younger) vs old operators (55 or older)" style="width:100%;max-width:520px;display:block;margin:12px auto 0;border-radius:8px;background:#fff;">
   </section>
 
   <!-- ===================== TWEET 4 ===================== -->
   <section class="tweet">
-    <header><h2>4 · UNVEIL</h2><span class="k">animated Figure 3</span></header>
+    <header><h2>4, UNVEIL</h2></header>
 <p class="text" data-count>UNVEIL, our spatio-temporal graph network, learns these motion patterns from robot trajectories. It identifies the operator 97.2% of the time. For people it never saw in training, it estimates age within 2.1 yr, height within 3.9 cm and weight within 5.3 kg (median error), ahead of three baselines.</p>
-    <div class="count"></div>
     <video src="media/fig3.mp4" controls muted playsinline preload="metadata"></video>
   </section>
 
   <!-- ===================== TWEET 5 ===================== -->
   <section class="tweet">
-    <header><h2>5 · Leakage is a property of retargeting</h2><span class="k">animated Table 1</span></header>
+    <header><h2>5, Leakage is a property of retargeting</h2></header>
 <p class="text" data-count>We repeated the analysis on trajectories from two other retargeters, OmniRetarget and GMR. The operator still shows through: gender is recovered at 80.9% and 76.1% on unseen operators, and re-identification stays above 90%.</p>
-    <div class="count"></div>
     <video src="media/retarget.mp4" controls muted playsinline preload="metadata"></video>
   </section>
 
   <!-- ===================== TWEETS 6-7 ===================== -->
   <section class="tweet">
-    <header><h2>6–7 · Survey, and what can be done</h2><span class="k">to discuss</span></header>
+    <header><h2>6–7, Survey, and what can be done</h2></header>
     <div class="todo"><b>To write:</b> the survey (73% assumed retargeting hides the operator; 63% of initially willing participants withdrew after disclosure), the anonymizer trade-off, and the closing tweet with links, credits and NeurIPS.</div>
   </section>
 
   <footer>Draft for internal review. Not linked from the main site.</footer>
 </main>
 <script>
-// Character count with X's weighting: each URL counts as 23, most emoji count as 2, Latin text counts as 1.
-document.querySelectorAll('[data-count]').forEach(p => {
-  const txt = p.textContent.trim();
-  let n = 0;
-  const noUrls = txt.replace(/https?:\/\/\S+/g, () => { n += 23; return ''; });
-  for (const ch of noUrls) n += /\p{Extended_Pictographic}/u.test(ch) ? 2 : 1;
-  const el = p.parentElement.querySelector('.count');
-  el.textContent = n + ' / 280 characters (X weighting)' + (n > 280 ? ', over the limit: the rest folds behind "Show more"' : '');
-  if (n > 280) el.classList.add('over');
-});
 
 // Autoplay: each video plays (muted, looping) while at least half of it is on screen, pauses otherwise.
 const vids = document.querySelectorAll('video');
