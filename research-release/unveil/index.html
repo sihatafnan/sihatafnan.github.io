@@ -127,6 +127,22 @@ document.querySelectorAll('[data-count]').forEach(p => {
   el.textContent = n + ' / 280 characters (X weighting)' + (n > 280 ? ', over the limit: the rest folds behind "Show more"' : '');
   if (n > 280) el.classList.add('over');
 });
+
+// Autoplay: each video plays (muted, looping) while at least half of it is on screen, pauses otherwise.
+const vids = document.querySelectorAll('video');
+vids.forEach(v => { v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; });
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) { const p = v.play(); if (p) p.catch(() => {}); }
+      else v.pause();
+    });
+  }, { threshold: [0, 0.5, 1] });
+  vids.forEach(v => io.observe(v));
+} else {
+  vids.forEach(v => { v.autoplay = true; });
+}
 </script>
 </body>
 </html>
