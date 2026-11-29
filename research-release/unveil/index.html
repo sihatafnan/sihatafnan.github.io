@@ -41,7 +41,7 @@ h2 { font-size:19px; margin:0; }
 .text { white-space:pre-wrap; font-size:16.5px; margin:0 0 6px; }
 .count { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
 .count.over { color:var(--accent); font-weight:600; }
-video, .ph { width:100%; border-radius:8px; display:block; margin-top:12px; background:#000; }
+video, .ph { width:100%; max-width:620px; border-radius:8px; display:block; margin:12px auto 0; background:#f7f7fa; }
 .ph { aspect-ratio:16/9; background:var(--tag); color:var(--muted); display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; font-size:15px; }
 .media-desc { font-size:14px; color:var(--muted); margin:8px 0 0; }
 .flag { background:var(--warn-bg); color:var(--warn-fg); border-radius:8px; padding:10px 14px; margin-top:12px; font-size:14.5px; }
@@ -57,38 +57,61 @@ footer { color:var(--muted); font-size:14px; margin-top:40px; }
   <h1>UNVEIL: release thread draft</h1>
   <p class="sub">Who Moved the Robot? Humanoid Datasets Remember Their Operators · Sihat Afnan, Unnat Jain, Habiba Farrukh</p>
 
-  <div class="vers"><span><b>v5</b> · 2026-11-26 (current)</span><span>v4 · 2026-11-25</span><span>v3 · 2026-11-24</span><span>v2 · 2026-11-24</span><span>v1 · 2026-11-24</span></div>
+  <div class="vers"><span><b>v6</b> · 2026-11-29 (current)</span><span>v5 · 2026-11-26</span><span>v4 · 2026-11-25</span><span>v3 · 2026-11-24</span><span>v2 · 2026-11-24</span><span>v1 · 2026-11-24</span></div>
 
   <!-- ===================== TWEET 1 ===================== -->
   <section class="tweet">
-    <header><h2>1 · Anchor</h2><span class="k">video for a broad audience</span></header>
-<p class="text" data-count>Humanoid robots learn from teleoperation data. Retargeting maps every operator onto one robot body, so the data is treated as anonymous.
+    <header><h2>1 · Anchor</h2><span class="k">thumbnail video</span></header>
+<p class="text" data-count>Humanoid datasets are built by retargeting human motion capture onto a robot. Along the way, the person's body shape is discarded and only the poses remain.
 
-It isn't. From the robot's joint motion alone, we recover the operator's age, gender, height, weight and identity.
+Yet the robot's motion still gives the operator away. From the trajectory alone, we can recover who they were: identity, age, gender, height and weight.
 
 https://unveil-humanoid-operators.github.io 🧵</p>
     <div class="count"></div>
-    <video src="media/release_v5.mp4" poster="media/release_v5_poster.jpg" controls muted playsinline preload="metadata"></video>
+    <video src="thumbnail/unveil_thumbnail.mp4" poster="thumbnail/poster.jpg" controls muted playsinline preload="metadata"></video>
+    <p class="media-desc">Hip-hop clip of operator A313 (male, 22, 175 cm, 76 kg). The predictions shown are the real checkpoint outputs for this clip: re-ID #A313 (94.4%), 26 yr, male, 168 cm, 71 kg. A313 is a training-split operator; the opening photo is an illustration, not A313.</p>
   </section>
 
   <!-- ===================== TWEET 2 ===================== -->
   <section class="tweet">
-    <header><h2>2 · Why it happens</h2><span class="k">text only; the video in tweet 1 shows it</span></header>
-<p class="text" data-count>Why? Retargeting matches the robot's pose to the human's, frame by frame. Nothing constrains how fast joints move between frames.
-
-So each operator's speed, range and rhythm pass into the robot data. Same routine, two operators: the 60-year-old's robot twists its waist 3× slower.</p>
+    <header><h2>2 · Why the robot trajectory reveals the operator</h2><span class="k">video</span></header>
+<p class="text" data-count>Retargeting copies poses, not how a person moves. When a young and an older operator perform the same activity, their robots reach similar poses, but the younger operator's robot moves much faster.</p>
     <div class="count"></div>
+    <video src="media/young_vs_old.mp4" controls muted playsinline preload="metadata"></video>
+    <p class="media-desc">Three activities, each by a young and an older operator of the same gender. Plots: mean speed of all 29 robot joints. Averages: dance 44 vs 26 °/s, jumping jacks 100 vs 49 °/s, high-knee jog 100 vs 61 °/s. Clips were picked near the 80th (young) and 20th (old) percentile of their age group, to show the gap clearly without using extremes.</p>
   </section>
 
   <!-- ===================== TWEET 3 ===================== -->
   <section class="tweet">
-    <header><h2>3 · Closing</h2><span class="k">text only</span></header>
-<p class="text" data-count>We think operator privacy should be part of how the community collects and shares humanoid data.
-
-Project: https://unveil-humanoid-operators.github.io
-Code: https://github.com/unveil-humanoid-operators/UNVEIL</p>
+    <header><h2>3 · A consistent, dataset-wide pattern</h2><span class="k">box plot</span></header>
+<p class="text" data-count>The effect is systematic, not anecdotal. Across BONES-SEED, robots driven by operators aged 22 or younger move their waist nearly 3× faster than those driven by operators aged 55 or older.</p>
     <div class="count"></div>
-    <div class="todo"><b>To fill in:</b> add an arXiv link once the paper is public.</div>
+    <img src="media/age_boxplot.png" alt="Box plot of waist mean velocity: young operators (22 or younger) vs old operators (55 or older)" style="width:100%;max-width:520px;display:block;margin:12px auto 0;border-radius:8px;background:#fff;">
+    <div class="todo"><b>To check:</b> the "nearly 3×" reads the plot's medians (about 57 vs 21 °/s). Confirm the exact medians and clip counts before posting.</div>
+  </section>
+
+  <!-- ===================== TWEET 4 ===================== -->
+  <section class="tweet">
+    <header><h2>4 · UNVEIL</h2><span class="k">animated Figure 3</span></header>
+<p class="text" data-count>UNVEIL, our spatio-temporal graph network, learns these motion patterns from robot trajectories. It identifies the operator 97.2% of the time. For people it never saw in training, it estimates age within 2.1 yr, height within 3.9 cm and weight within 5.3 kg (median error), ahead of three baselines.</p>
+    <div class="count"></div>
+    <video src="media/fig3.mp4" controls muted playsinline preload="metadata"></video>
+    <p class="media-desc">Paper Figure 3 without the MLP baseline. Grey bars: chance (50% gender and linkage, 1/393 re-ID) and the mean predictor's median error (5.1 yr, 5.6 cm, 10.4 kg).</p>
+  </section>
+
+  <!-- ===================== TWEET 5 ===================== -->
+  <section class="tweet">
+    <header><h2>5 · Leakage is a property of retargeting</h2><span class="k">animated Table 1</span></header>
+<p class="text" data-count>We repeated the analysis on trajectories from two other retargeters, OmniRetarget and GMR. The operator still shows through: gender is recovered at 80.9% and 76.1% on unseen operators, and re-identification stays above 90%.</p>
+    <div class="count"></div>
+    <video src="media/retarget.mp4" controls muted playsinline preload="metadata"></video>
+    <p class="media-desc">Paper Table 1. Gender, age, height and weight: unseen operators. Re-ID Top-1: unseen demos of seen operators.</p>
+  </section>
+
+  <!-- ===================== TWEETS 6-7 ===================== -->
+  <section class="tweet">
+    <header><h2>6–7 · Survey, and what can be done</h2><span class="k">to discuss</span></header>
+    <div class="todo"><b>To write:</b> the survey (73% assumed retargeting hides the operator; 63% of initially willing participants withdrew after disclosure), the anonymizer trade-off, and the closing tweet with links, credits and NeurIPS.</div>
   </section>
 
   <footer>Draft for internal review. Not linked from the main site.</footer>
