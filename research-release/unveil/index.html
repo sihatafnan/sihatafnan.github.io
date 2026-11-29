@@ -69,7 +69,6 @@ Yet the robot's motion still gives the operator away. From the trajectory alone,
 https://unveil-humanoid-operators.github.io 🧵</p>
     <div class="count"></div>
     <video src="thumbnail/unveil_thumbnail.mp4" poster="thumbnail/poster.jpg" controls muted playsinline preload="metadata"></video>
-    <p class="media-desc">Hip-hop clip of operator A313 (male, 22, 175 cm, 76 kg). The predictions shown are the real checkpoint outputs for this clip: re-ID #A313 (94.4%), 26 yr, male, 168 cm, 71 kg. A313 is a training-split operator; the opening photo is an illustration, not A313.</p>
   </section>
 
   <!-- ===================== TWEET 2 ===================== -->
@@ -78,7 +77,6 @@ https://unveil-humanoid-operators.github.io 🧵</p>
 <p class="text" data-count>Retargeting copies poses, not how a person moves. When a young and an older operator perform the same activity, their robots reach similar poses, but the younger operator's robot moves much faster.</p>
     <div class="count"></div>
     <video src="media/young_vs_old.mp4" controls muted playsinline preload="metadata"></video>
-    <p class="media-desc">Three activities, each by a young and an older operator of the same gender. Plots: mean speed of all 29 robot joints. Averages: dance 44 vs 26 °/s, jumping jacks 100 vs 49 °/s, high-knee jog 100 vs 61 °/s. Clips were picked near the 80th (young) and 20th (old) percentile of their age group, to show the gap clearly without using extremes.</p>
   </section>
 
   <!-- ===================== TWEET 3 ===================== -->
@@ -87,7 +85,6 @@ https://unveil-humanoid-operators.github.io 🧵</p>
 <p class="text" data-count>The effect is systematic, not anecdotal. Across BONES-SEED, robots driven by operators aged 22 or younger move their waist nearly 3× faster than those driven by operators aged 55 or older.</p>
     <div class="count"></div>
     <img src="media/age_boxplot.png" alt="Box plot of waist mean velocity: young operators (22 or younger) vs old operators (55 or older)" style="width:100%;max-width:520px;display:block;margin:12px auto 0;border-radius:8px;background:#fff;">
-    <div class="todo"><b>To check:</b> the "nearly 3×" reads the plot's medians (about 57 vs 21 °/s). Confirm the exact medians and clip counts before posting.</div>
   </section>
 
   <!-- ===================== TWEET 4 ===================== -->
@@ -96,7 +93,6 @@ https://unveil-humanoid-operators.github.io 🧵</p>
 <p class="text" data-count>UNVEIL, our spatio-temporal graph network, learns these motion patterns from robot trajectories. It identifies the operator 97.2% of the time. For people it never saw in training, it estimates age within 2.1 yr, height within 3.9 cm and weight within 5.3 kg (median error), ahead of three baselines.</p>
     <div class="count"></div>
     <video src="media/fig3.mp4" controls muted playsinline preload="metadata"></video>
-    <p class="media-desc">Paper Figure 3 without the MLP baseline. Grey bars: chance (50% gender and linkage, 1/393 re-ID) and the mean predictor's median error (5.1 yr, 5.6 cm, 10.4 kg).</p>
   </section>
 
   <!-- ===================== TWEET 5 ===================== -->
@@ -105,7 +101,6 @@ https://unveil-humanoid-operators.github.io 🧵</p>
 <p class="text" data-count>We repeated the analysis on trajectories from two other retargeters, OmniRetarget and GMR. The operator still shows through: gender is recovered at 80.9% and 76.1% on unseen operators, and re-identification stays above 90%.</p>
     <div class="count"></div>
     <video src="media/retarget.mp4" controls muted playsinline preload="metadata"></video>
-    <p class="media-desc">Paper Table 1. Gender, age, height and weight: unseen operators. Re-ID Top-1: unseen demos of seen operators.</p>
   </section>
 
   <!-- ===================== TWEETS 6-7 ===================== -->
