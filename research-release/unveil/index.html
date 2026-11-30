@@ -46,7 +46,7 @@ From the robot's motion alone, we can tell who the operator was, along with thei
 
   <section>
     <h2>Why the robot trajectory reveals the operator</h2>
-    <p class="tweet">Retargeting copies poses. It doesn't copy how a person moves.
+    <p class="tweet">Retargeting maps each pose onto the robot, frame by frame. So the motion features of the person's movement, such as joint velocity and acceleration, come along with it.
 
 Give a young and an older operator the same activity. Their robots hit similar poses, at very different speeds.
 
@@ -102,8 +102,22 @@ Different retargeters, similar leakage.</p>
   </section>
 
   <section>
-    <h2>Survey, and what can be done</h2>
-    <div class="placeholder">To write: the survey (73% assumed retargeting hides the operator; 63% of initially willing participants withdrew after disclosure), the anonymizer trade-off, and the closing tweet with links, credits and NeurIPS.</div>
+    <h2>Do prospective operators care?</h2>
+    <p class="tweet">Does this matter to the people who would provide the data? 🤔
+
+We surveyed 100 people about joining a crowdsourced robot learning program, where their retargeted robot motion is shared publicly.
+
+73% believed retargeting hides who they are.
+After we told them robot motion can reveal their age, gender, height, weight and identity, 63% of those initially willing withdrew.
+Among those now unwilling, 75% wanted a technical guarantee that their identity can't be recovered from the data.
+
+Privacy matters for crowdsourced robot learning.</p>
+    <video src="media/survey.mp4?v=1" controls muted loop playsinline preload="metadata"></video>
+  </section>
+
+  <section>
+    <h2>What can be done</h2>
+    <div class="placeholder">To write: the anonymizer trade-off, and the closing tweet with links, credits and NeurIPS.</div>
   </section>
 </main>
 <script>
